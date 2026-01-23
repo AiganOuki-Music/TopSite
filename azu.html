@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azu - SenYouAI Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Meta Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        // Replace YOUR_PIXEL_ID with your actual Pixel ID
+        // fbq('init', 'YOUR_PIXEL_ID');
+        // fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+            src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1" /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        // Replace G-XXXXXXXXXX with your actual Measurement ID
+        // gtag('config', 'G-XXXXXXXXXX');
+    </script>
+</head>
+
+<body class="loading" data-theme="dark">
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">Azu</div>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <div class="site-wrapper">
+        <!-- Header -->
+        <header class="site-header">
+            <div class="header-inner">
+                <a href="index.html" class="logo">
+                    <span class="logo-symbol">✿</span>
+                    <span class="logo-text">SenYouAI Studio</span>
+                </a>
+                <nav class="site-nav">
+                    <a href="index.html">Top</a>
+                    <!-- Azu items will be filtered on this page, but menu links ideally stay common or point to anchors -->
+                    <!-- For simplicity in this static setup, we keep anchors but they might be empty if we only show Azu's content -->
+                    <!-- Actually, users might want to go back to main sections. Let's link back to index.html#section for non-Azu stuff possibly? 
+               But 'Music' filter logic allows staying here. Let's keep it simple. -->
+                    <a href="#music" class="active">Music (Azu)</a>
+                    <a href="index.html#novels">Novels</a>
+                    <a href="index.html#stamps">Stamps</a>
+                    <a href="index.html#artists">Artists</a>
+                </nav>
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section (Filtered for Azu) -->
+        <section id="hero" class="hero-section">
+            <div class="hero-bg" style="background: radial-gradient(circle at 50% 50%, #1a2a3a 0%, #000 100%);"></div>
+            <div class="hero-content container">
+                <div class="hero-tag">LATEST RELEASE</div>
+                <img id="hero-cover" class="hero-cover" src="images/default_cover.png" alt="Latest Release">
+                <h1 class="hero-title" id="hero-title">Loading...</h1>
+                <p class="hero-desc" id="hero-desc">...</p>
+                <div class="hero-actions">
+                    <!-- Buttons injected by main.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Music Section -->
+        <section id="music" class="section music-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">MUSIC</h2>
+                    <span class="section-subtitle">楽曲紹介 - Azu</span>
+                </div>
+
+                <!-- Filter Bar hidden for single artist page -->
+                <div class="filter-bar" id="music-filter-bar" style="display: none;"></div>
+
+                <div id="music-grid" class="music-grid">
+                    <!-- Music cards injected here -->
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div class="container">
+                <p>&copy; 2024 SenYouAI Studio. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Music Modal -->
+    <div id="music-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

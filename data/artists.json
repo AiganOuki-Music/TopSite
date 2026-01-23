@@ -1,1 +1,43 @@
-﻿{"items":[{"id":"ouki","role":"Virtual Singer (AI)","name":"愛玩王姫（あいがん おうき）","links":{"X":"https://x.com/ouki","Youtube":"https://youtube.com/@ouki"},"playlistUrl":"https://open.spotify.com/playlist/example_ouki","artistPageUrl":"ouki.html","cover":"images/About/AiganOuki.png","bio":"白猫耳とゆるい縦ロールが特徴。おしゃべりで人懐っこい性格だが、時折マイペースすぎて周りを振り回すことも。明るく元気なポップ曲が得意。"},{"id":"chiya_masa","role":"Virtual Singer (AI)","name":"千夕 雅（せんゆう みやび）","playlistUrl":"https://open.spotify.com/playlist/example_miyabi","artistPageUrl":"miyabi.html","cover":"images/About/SenYouMiyabi.png","bio":"澄んだ唄声で、落ち着いた雰囲気を持つ。知的で丁寧な話し方をするが、内に秘めた情熱も持ち合わせている。しっとりとしたバラードが得意。"}]}
+﻿{
+    "items": [
+        {
+            "id": "rilyune",
+            "role": "Virtual Singer (AI)",
+            "name": "リリューネ＝フェリスティア",
+            "links": {
+                "X": "https://x.com/rilyune",
+                "Youtube": "https://youtube.com/@rilyune"
+            },
+            "playlistUrl": "https://open.spotify.com/playlist/example_rilyune",
+            "artistPageUrl": "rilyune.html",
+            "cover": "images/About/AiganOuki.png",
+            "bio": "猫耳少女。歌うのが趣味。ラノベの世界では歌に特殊能力もあるという設定で、愛玩王姫として描かれている。"
+        },
+        {
+            "id": "reiha",
+            "role": "Virtual Singer (Writer)",
+            "name": "星名 澪羽（ほしな れいは）",
+            "links": {
+                "X": "https://x.com/reiha",
+                "Youtube": "https://youtube.com/@reiha"
+            },
+            "playlistUrl": "https://open.spotify.com/playlist/example_reiha",
+            "artistPageUrl": "reiha.html",
+            "cover": "images/About/SenYouMiyabi.png",
+            "bio": "歌を歌うけれど、実は内職でラノベを書いてる人。愛玩王姫（リリューネ）の物語の作者でもある。響刻セラをモデルにした新作も構想中。"
+        },
+        {
+            "id": "sera",
+            "role": "Virtual Singer (Psychic?)",
+            "name": "響刻 セラ（きょうこく せら）",
+            "links": {
+                "X": "https://x.com/sera",
+                "Youtube": "https://youtube.com/@sera"
+            },
+            "playlistUrl": "https://open.spotify.com/playlist/example_sera",
+            "artistPageUrl": "sera.html",
+            "cover": "images/About/sera.jpg",
+            "bio": "二面性のある性格。普段はおっとりしているが、スイッチが入ると小悪魔的な一面も。実は超能力者で、悪い人を懲らしめるのが趣味らしい。"
+        }
+    ]
+}

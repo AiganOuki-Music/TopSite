@@ -1,1 +1,54 @@
-﻿{"sections":[{"items":[{"id":"happiness_valentine","tags":["Pop","Valentine","恋愛"],"artistId":"ouki","lyrics":"君の笑顔が 心を満たす\\nバレンタインの日に\\nチョコよりも甘い\\nこの気持ちを贈りたい","title":"Happiness Valentine","releaseDate":"2024-02-14","lyricsPreview":"君の笑顔が 心を満たす バレンタインの日に","cover":"images/About/happinessvalentine.png","links":{"MV":"https://youtu.be/example_mv"},"status":"released"},{"id":"kotoba_mukougawa","artistId":"ouki","tags":["Ballad","切ない"],"title":"言葉の向こう側","releaseDate":"2024-11-15","lyricsPreview":"言葉にならない この想いを どうやって伝えよう","cover":"images/music/KotobaNoMukougawa.png","status":"released"},{"id":"juugoya_monologue","artistId":"chiya_masa","tags":["Japanese","月","秋"],"title":"十五夜モノローグ","releaseDate":"2024-09-17","lyricsPreview":"満月の夜に 一人佇んで","cover":"images/music/JuugoyaMonologue.png","status":"released"}],"title":"All"}]}
+﻿{
+    "sections": [
+        {
+            "items": [
+                {
+                    "id": "happiness_valentine",
+                    "tags": [
+                        "Pop",
+                        "Valentine",
+                        "恋愛"
+                    ],
+                    "artistId": "rilyune",
+                    "lyrics": "君の笑顔が 心を満たす\\nバレンタインの日に\\nチョコよりも甘い\\nこの気持ちを贈りたい",
+                    "title": "Happiness Valentine",
+                    "releaseDate": "2024-02-14",
+                    "lyricsPreview": "君の笑顔が 心を満たす バレンタインの日に",
+                    "cover": "images/About/happinessvalentine.png",
+                    "links": {
+                        "MV": "https://youtu.be/example_mv"
+                    },
+                    "status": "released"
+                },
+                {
+                    "id": "kotoba_mukougawa",
+                    "artistId": "rilyune",
+                    "tags": [
+                        "Ballad",
+                        "切ない"
+                    ],
+                    "title": "言葉の向こう側",
+                    "releaseDate": "2024-11-15",
+                    "lyricsPreview": "言葉にならない この想いを どうやって伝えよう",
+                    "cover": "images/music/KotobaNoMukougawa.png",
+                    "status": "released"
+                },
+                {
+                    "id": "juugoya_monologue",
+                    "artistId": "reiha",
+                    "tags": [
+                        "Japanese",
+                        "月",
+                        "秋"
+                    ],
+                    "title": "十五夜モノローグ",
+                    "releaseDate": "2024-09-17",
+                    "lyricsPreview": "満月の夜に 一人佇んで",
+                    "cover": "images/music/JuugoyaMonologue.png",
+                    "status": "released"
+                }
+            ],
+            "title": "All"
+        }
+    ]
+}

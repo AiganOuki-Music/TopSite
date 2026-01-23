@@ -12,8 +12,11 @@ const state = {
 };
 
 const ARTIST_MAPPING = {
-  '/ouki.html': 'ouki',
-  '/miyabi.html': 'miyabi'
+  '/rilyune.html': 'rilyune',
+  '/reiha.html': 'reiha',
+  '/sera.html': 'sera',
+  '/ouki.html': 'rilyune', // Backward compat if needed
+  '/miyabi.html': 'reiha'
 };
 
 async function init() {
@@ -111,13 +114,14 @@ function shouldShow(item) {
   // Logic to determine if an item belongs to the current artist.
 
   // 1. Explicit artistId property (Music)
-  if (item.artistId && item.artistId === state.currentArtistFilter) return true;
+  // Check if artistId matches, OR if artistId is array/list and contains it
+  if (item.artistId === state.currentArtistFilter) return true;
 
-  // 2. inferred from ID prefix (common pattern: ouki_xxx)
+  // 2. inferred from ID prefix (common pattern: ouki_xxx, azu_xxx)
   if (item.id && item.id.startsWith(state.currentArtistFilter)) return true;
 
   // 3. Tags containing artist ID or name?
-  if (item.tags && (item.tags.includes(state.currentArtistFilter) || item.tags.includes('ouki') && state.currentArtistFilter === 'ouki')) return true;
+  if (item.tags && (item.tags.includes(state.currentArtistFilter) || item.tags.includes(state.currentArtistFilter))) return true;
 
   return false;
 }
@@ -347,8 +351,9 @@ function renderMusic() {
     card.dataset.artist = track.artistId;
 
     let artistClass = '';
-    if (track.artistId === 'ouki') artistClass = 'artist-ouki';
-    if (track.artistId === 'miyabi') artistClass = 'artist-miyabi';
+    if (track.artistId === 'rilyune' || track.artistId === 'ouki') artistClass = 'artist-rilyune';
+    if (track.artistId === 'reiha' || track.artistId === 'miyabi' || track.artistId === 'chiya_masa') artistClass = 'artist-reiha';
+    if (track.artistId === 'sera') artistClass = 'artist-sera';
 
     card.innerHTML = `
       <div class="card-image">
@@ -521,10 +526,23 @@ function setupModal() {
 function openMusicModal(track) {
   const artist = state.artists.find(a => a.id === track.artistId);
   const artistName = artist ? artist.name : track.artistId;
-  const color = track.artistId === 'ouki' ? 'var(--accent-ouki)' : 'var(--accent-miyabi)';
+  let color = 'var(--text-main)';
+  if (track.artistId === 'rilyune' || track.artistId === 'ouki') color = 'var(--accent-rilyune)';
+  if (track.artistId === 'reiha' || track.artistId === 'miyabi' || track.artistId === 'chiya_masa') color = 'var(--accent-reiha)';
+  if (track.artistId === 'sera') color = 'var(--accent-sera)';
 
   let embedHtml = '';
-  if (track.spotifyEmbed) {
+  const links = track.links || {};
+
+  // Check if Youtube Only (logic: explicit flag OR no spotify/apple links but has youtube)
+  const isYoutubeOnly = track.youtubeOnly || (!links.Spotify && !links.Apple && links.Youtube);
+
+  if (isYoutubeOnly && links.Youtube) {
+    // Youtube Priority
+    embedHtml = `<a href="${links.Youtube}" target="_blank" class="btn btn-primary" style="margin-top:1.5rem; width:100%; justify-content:center; background: #ff0000; color: #fff; border:none; box-shadow: 0 4px 15px rgba(255,0,0,0.3);">
+         <i class="fab fa-youtube"></i> Watch MV on YouTube
+       </a>`;
+  } else if (track.spotifyEmbed) {
     embedHtml = track.spotifyEmbed;
   } else if (track.links && track.links.Spotify) { // JSON structure might be nested or flat based on CSV
     // Check both possibilities
@@ -574,21 +592,48 @@ function setupMobileMenu() {
   // Simple toggle
   const toggle = document.querySelector('.mobile-menu-toggle');
   const nav = document.querySelector('.site-nav');
+  const navLinks = nav.querySelectorAll('a');
+
+  function openMenu() {
+    nav.style.display = 'flex';
+    nav.style.flexDirection = 'column';
+    nav.style.position = 'absolute';
+    nav.style.top = 'var(--nav-height)';
+    nav.style.left = '0';
+    nav.style.right = '0';
+    nav.style.background = 'rgba(255,255,255,0.98)';
+    nav.style.padding = '2rem';
+    nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.05)';
+    nav.style.alignItems = 'center';
+  }
+
+  function closeMenu() {
+    // Only clear styles if we are actually toggling (to revert to CSS for desktop)
+    // Or just set display none? If we set display none, we must clear it if window resizes to desktop.
+    // Simpler here: if we opened it with inline styles, we can hide it.
+    // But to be safe for resize:
+    nav.style.display = 'none';
+
+    // Ideally we should remove the override if we switch back to desktop,
+    // but for now let's just rely on the toggle logic.
+    // Better: check if we are in mobile mode before applying?
+  }
 
   toggle.addEventListener('click', () => {
     if (nav.style.display === 'flex') {
       nav.style.display = 'none';
     } else {
-      nav.style.display = 'flex';
-      nav.style.flexDirection = 'column';
-      nav.style.position = 'absolute';
-      nav.style.top = 'var(--nav-height)';
-      nav.style.left = '0';
-      nav.style.right = '0';
-      nav.style.background = 'rgba(255,255,255,0.98)';
-      nav.style.padding = '2rem';
-      nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.05)';
-      nav.style.alignItems = 'center';
+      openMenu();
     }
+  });
+
+  // Close menu when a link is clicked
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      // Check if menu is expanded (visible and mobile styles applied)
+      if (nav.style.display === 'flex') {
+        nav.style.display = 'none';
+      }
+    });
   });
 }

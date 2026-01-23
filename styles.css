@@ -1,29 +1,48 @@
 :root {
-  /* Soft & Elegant Theme */
-  --bg-page: #fdfcfc;
-  --bg-sub: #f8f6f9;
-  --bg-card: #ffffff;
-  --text-main: #4a4a4a;
-  --text-sub: #8888aa;
+  /* Soft & Elegant Theme (Light - Premium) */
+  --bg-page: #f9f9fc;
+  /* Slightly cool white */
+  --bg-sub: #f3f4f8;
+  --bg-card: rgba(255, 255, 255, 0.7);
+  /* Glass effect base */
+  --text-main: #333344;
+  --text-sub: #777799;
 
-  --primary: #e0b0ff;
-  /* Soft Lavender */
-  --secondary: #b0e0ff;
-  /* Soft Blue */
+  --primary: #d4a5ff;
+  --secondary: #a9d0ff;
 
-  --accent-ouki: #ffb7c5;
-  /* Sakura Pink */
-  --accent-miyabi: #a0c4ff;
-  /* Light Periwinkle */
+  --accent-rilyune: #ffb7c5;
+  /* Pink (Inherited from Ouki) */
+  --accent-reiha: #a0c4ff;
+  /* Blue (Inherited from Miyabi) */
+  --accent-sera: #c77dff;
+  /* Purple (New for Sera) */
+  /* Neon Cyan/Mint for Azu (Dark mode pop) */
 
-  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.05);
-  --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 8px 32px rgba(31, 38, 135, 0.07);
+  /* Glass shadow */
+  --shadow-hover: 0 12px 40px rgba(31, 38, 135, 0.12);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.4);
+  --glass-blur: blur(12px);
 
   --font-body: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif;
   --font-heading: 'Shippori Mincho', serif;
 
   --nav-height: 70px;
   --container-width: 1200px;
+}
+
+/* Dark Theme for Azu */
+[data-theme="dark"] {
+  --bg-page: #121212;
+  --bg-sub: #1a1a1a;
+  --bg-card: rgba(30, 30, 30, 0.6);
+  --text-main: #e0e0e0;
+  --text-sub: #aaaaaa;
+
+  --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.7);
 }
 
 * {
@@ -106,7 +125,7 @@ img {
   left: 0;
   height: 100%;
   width: 40%;
-  background: linear-gradient(90deg, var(--accent-ouki), var(--accent-miyabi));
+  background: linear-gradient(90deg, var(--accent-rilyune), var(--accent-reiha), var(--accent-sera));
   animation: load 1.2s infinite ease-in-out;
   border-radius: 3px;
 }
@@ -141,11 +160,16 @@ img {
   left: 0;
   right: 0;
   height: var(--nav-height);
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.85);
+  /* Slightly more opaque for readability */
+  backdrop-filter: var(--glass-blur);
   z-index: 1000;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+  border-bottom: var(--glass-border);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+[data-theme="dark"] .site-header {
+  background: rgba(20, 20, 20, 0.8);
 }
 
 .header-inner {
@@ -169,7 +193,7 @@ img {
 }
 
 .logo-symbol {
-  color: var(--accent-ouki);
+  color: var(--accent-rilyune);
   font-size: 1.2rem;
 }
 
@@ -260,9 +284,16 @@ img {
   font-weight: 500;
   line-height: 1.2;
   background: linear-gradient(135deg, #555, #888);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   margin: 0;
+}
+
+[data-theme="dark"] .hero-title {
+  background: linear-gradient(135deg, #fff, var(--accent-sera));
+  background-clip: text;
+  -webkit-background-clip: text;
 }
 
 .hero-desc {
@@ -305,7 +336,7 @@ img {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent-ouki), #eca3b0);
+  background: linear-gradient(135deg, var(--accent-rilyune), var(--accent-sera));
   color: #fff;
   box-shadow: 0 4px 15px rgba(255, 183, 197, 0.4);
 }
@@ -323,8 +354,8 @@ img {
 }
 
 .btn-outline:hover {
-  border-color: var(--accent-ouki);
-  color: var(--accent-ouki);
+  border-color: var(--accent-rilyune);
+  color: var(--accent-rilyune);
   transform: translateY(-2px);
 }
 
@@ -436,12 +467,13 @@ img {
 
 .music-card {
   background: var(--bg-card);
+  backdrop-filter: var(--glass-blur);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: var(--shadow-card);
   transition: all 0.4s ease;
   cursor: pointer;
-  border: 1px solid rgba(0, 0, 0, 0.02);
+  border: var(--glass-border);
 }
 
 .music-card:hover {
@@ -479,12 +511,16 @@ img {
   color: var(--text-sub);
 }
 
-.artist-ouki {
-  color: #f08ea1;
+.artist-rilyune {
+  color: var(--accent-rilyune);
 }
 
-.artist-miyabi {
-  color: #8ea1f0;
+.artist-reiha {
+  color: var(--accent-reiha);
+}
+
+.artist-sera {
+  color: var(--accent-sera);
 }
 
 /* Novel Cards */
@@ -670,12 +706,16 @@ img {
   margin-bottom: 1.5rem;
 }
 
-.artist-card.ouki .artist-en {
-  color: var(--accent-ouki);
+.artist-card.rilyune .artist-en {
+  color: var(--accent-rilyune);
 }
 
-.artist-card.miyabi .artist-en {
-  color: var(--accent-miyabi);
+.artist-card.reiha .artist-en {
+  color: var(--accent-reiha);
+}
+
+.artist-card.sera .artist-en {
+  color: var(--accent-sera);
 }
 
 .artist-socials a {
@@ -689,12 +729,16 @@ img {
   transform: translateY(-3px);
 }
 
-.artist-card.ouki .artist-socials a:hover {
-  color: var(--accent-ouki);
+.artist-card.rilyune .artist-socials a:hover {
+  color: var(--accent-rilyune);
 }
 
-.artist-card.miyabi .artist-socials a:hover {
-  color: var(--accent-miyabi);
+.artist-card.reiha .artist-socials a:hover {
+  color: var(--accent-reiha);
+}
+
+.artist-card.sera .artist-socials a:hover {
+  color: var(--accent-sera);
 }
 
 /* News List */
@@ -710,9 +754,11 @@ img {
   display: flex;
   align-items: center;
   padding: 1.2rem;
-  background: #fff;
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
   border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  box-shadow: var(--shadow-card);
   transition: 0.3s;
   color: inherit;
   /* Ensure link text color doesn't change weirdly */
